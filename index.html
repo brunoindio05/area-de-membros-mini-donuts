@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de Membros — Renda Extra com Mini Donuts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --background:#FFFDF5;
+    --foreground:#1E293B;
+    --muted:#F1F5F9;
+    --muted-fg:#64748B;
+    --accent:#8B5CF6;
+    --accent-fg:#FFFFFF;
+    --secondary:#F472B6;
+    --tertiary:#FBBF24;
+    --quaternary:#34D399;
+    --border:#E2E8F0;
+    --card:#FFFFFF;
+    --ring:#8B5CF6;
+    --radius-sm:8px;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --radius-full:9999px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:"Plus Jakarta Sans", system-ui, sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:"Outfit", system-ui, sans-serif;
+    font-weight:800;
+    line-height:1.2;
+    letter-spacing:-0.01em;
+  }
+  .container{max-width:960px; margin:0 auto; padding:0 24px;}
+  a{color:inherit;}
+  ul{list-style:none;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-weight:700; font-size:1rem;
+    padding:15px 30px;
+    border-radius:var(--radius-full);
+    border:2px solid var(--foreground);
+    cursor:pointer;
+    text-decoration:none;
+    transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    min-height:48px;
+  }
+  .btn-primary{
+    background:var(--accent); color:var(--accent-fg);
+    box-shadow:4px 4px 0px 0px var(--foreground);
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0px 0px var(--foreground); }
+  .btn-primary:active{ transform:translate(2px,2px); box-shadow:2px 2px 0px 0px var(--foreground); }
+  .btn-secondary{
+    background:transparent; color:var(--foreground); box-shadow:none;
+  }
+  .btn-secondary:hover{ background:var(--tertiary); }
+
+  /* ================= LOGIN SCREEN ================= */
+  #loginScreen{
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    position:relative;
+    overflow:hidden;
+    background:var(--background);
+  }
+  .login-circle{
+    position:absolute; width:480px; height:480px; border-radius:50%;
+    background:var(--tertiary); opacity:0.5; top:-140px; right:-140px; z-index:0;
+  }
+  .login-circle-2{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    background:var(--quaternary); opacity:0.35; bottom:-120px; left:-120px; z-index:0;
+  }
+  .login-card{
+    position:relative; z-index:1;
+    width:100%; max-width:420px;
+    background:var(--card);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-lg);
+    box-shadow:8px 8px 0 var(--accent);
+    padding:40px 32px;
+    text-align:center;
+  }
+  .login-logo{
+    width:64px; height:64px; margin:0 auto 18px;
+    border-radius:50%;
+    background:var(--tertiary);
+    border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem;
+  }
+  .login-card h1{ font-size:1.4rem; margin-bottom:8px; }
+  .login-card p{ color:var(--muted-fg); font-size:0.92rem; margin-bottom:28px; }
+  .field{ text-align:left; margin-bottom:8px; }
+  .field label{
+    display:block; font-weight:700; font-size:0.75rem;
+    text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;
+  }
+  .field input{
+    width:100%;
+    padding:14px 16px;
+    border:2px solid #CBD5E1;
+    border-radius:var(--radius-sm);
+    font-family:inherit;
+    font-size:0.95rem;
+    background:#fff;
+    color:var(--foreground);
+    box-shadow:4px 4px 0px transparent;
+    transition:all 0.25s ease;
+  }
+  .field input:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:4px 4px 0px var(--accent);
+  }
+  .field-error{
+    color:#DC2626; font-size:0.8rem; font-weight:600;
+    margin-top:8px; text-align:left; display:none;
+  }
+  .login-card .btn{ width:100%; margin-top:18px; }
+  .login-note{
+    margin-top:22px; font-size:0.78rem; color:var(--muted-fg);
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+
+  /* ================= MEMBER AREA ================= */
+  #memberArea{ display:none; }
+
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:rgba(255,253,245,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--border);
+  }
+  .top-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:"Outfit", sans-serif; font-weight:800; font-size:1.05rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-badge{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--tertiary); border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .logout-link{
+    font-size:0.82rem; font-weight:700; color:var(--muted-fg);
+    text-decoration:none; display:flex; align-items:center; gap:6px;
+    cursor:pointer;
+  }
+  .logout-link:hover{ color:var(--foreground); }
+
+  .welcome{
+    padding:48px 0 12px;
+    position:relative;
+  }
+  .welcome-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--quaternary);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-full);
+    padding:6px 16px;
+    font-weight:700; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.04em;
+    box-shadow:3px 3px 0 var(--foreground);
+    margin-bottom:16px;
+  }
+  .welcome h1{ font-size:1.9rem; margin-bottom:10px; }
+  .welcome p{ color:var(--muted-fg); max-width:560px; }
+
+  /* progress */
+  .progress-wrap{
+    margin-top:28px;
+    background:var(--card);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-md);
+    padding:18px 20px;
+    box-shadow:5px 5px 0 var(--border);
+    display:flex; align-items:center; gap:16px;
+  }
+  .progress-bar{
+    flex:1; height:12px; border-radius:var(--radius-full);
+    background:var(--muted); border:2px solid var(--foreground); overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:0%; background:var(--accent);
+    transition:width 0.4s ease;
+  }
+  .progress-label{ font-weight:700; font-size:0.85rem; white-space:nowrap; }
+
+  /* module grid */
+  .modules-section{ padding:36px 0 80px; }
+  .modules-grid{
+    display:grid; grid-template-columns:1fr; gap:16px; margin-top:26px;
+  }
+  @media(min-width:700px){ .modules-grid{ grid-template-columns:1fr 1fr; } }
+
+  .module-card{
+    background:var(--card);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-md);
+    box-shadow:6px 6px 0 var(--border);
+    cursor:pointer;
+    transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    overflow:hidden;
+  }
+  .module-card:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--border); }
+  .module-card.done{ box-shadow:6px 6px 0 var(--quaternary); }
+  .module-top{
+    padding:22px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .module-icon{
+    width:48px; height:48px; flex-shrink:0; border-radius:50%;
+    border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+  }
+  .module-num{
+    font-size:0.72rem; font-weight:700; color:var(--muted-fg);
+    text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;
+  }
+  .module-card h3{ font-size:1.02rem; margin-bottom:4px; }
+  .module-card .desc{ color:var(--muted-fg); font-size:0.85rem; }
+  .module-check{
+    margin-left:auto; width:26px; height:26px; border-radius:50%;
+    border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.8rem; flex-shrink:0; background:#fff;
+  }
+  .module-card.done .module-check{ background:var(--quaternary); }
+
+  .module-card.locked{ opacity:0.92; }
+  .module-card.locked .module-check{ background:var(--muted); }
+
+  /* ---------- Locked content popup ---------- */
+  .popup-overlay{
+    display:none;
+    position:fixed; inset:0; z-index:100;
+    background:rgba(30,41,59,0.55);
+    align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .popup-overlay.open{ display:flex; }
+  .popup-card{
+    position:relative;
+    width:100%; max-width:440px;
+    background:var(--card);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-lg);
+    box-shadow:8px 8px 0 var(--secondary);
+    padding:36px 30px;
+    text-align:center;
+  }
+  .popup-close{
+    position:absolute; top:14px; right:14px;
+    width:32px; height:32px; border-radius:50%;
+    border:2px solid var(--foreground); background:#fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-weight:800;
+  }
+  .popup-lock{
+    width:64px; height:64px; margin:0 auto 16px;
+    border-radius:50%; background:var(--secondary);
+    border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.7rem;
+  }
+  .popup-card h3{ font-size:1.2rem; margin-bottom:8px; }
+  .popup-card p{ color:var(--muted-fg); font-size:0.92rem; margin-bottom:20px; }
+  .popup-includes{ text-align:left; max-width:300px; margin:0 auto 22px; }
+  .popup-includes li{
+    display:flex; gap:10px; margin-bottom:10px; font-size:0.9rem; align-items:flex-start;
+  }
+  .popup-price{
+    font-family:"Outfit",sans-serif; font-weight:800; font-size:2.2rem;
+    color:var(--accent); margin-bottom:4px;
+  }
+  .popup-price small{ font-size:1rem; font-weight:700; color:var(--foreground); }
+  .popup-note{ font-size:0.8rem; color:var(--muted-fg); margin-bottom:20px; }
+  .popup-card .btn{ width:100%; }
+  #moduleDetail{ display:none; padding:36px 0 100px; }
+  .back-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:700; font-size:0.9rem; margin-bottom:24px;
+    cursor:pointer;
+    background:transparent; border:2px solid var(--foreground);
+    border-radius:var(--radius-full); padding:10px 18px;
+  }
+  .back-link:hover{ background:var(--tertiary); }
+
+  .detail-header{
+    display:flex; gap:16px; align-items:center; margin-bottom:8px;
+  }
+  .detail-icon{
+    width:56px; height:56px; border-radius:50%;
+    border:2px solid var(--foreground);
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    flex-shrink:0;
+  }
+  .detail-header h2{ font-size:1.5rem; }
+  .detail-header .module-num{ margin-bottom:2px; }
+
+  .content-card{
+    background:var(--card);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-md);
+    box-shadow:6px 6px 0 var(--border);
+    padding:28px;
+    margin-top:24px;
+  }
+  .content-card h3{
+    font-size:1.05rem; margin:22px 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .content-card h3:first-child{ margin-top:0; }
+  .content-card h3 .tag{
+    background:var(--tertiary);
+    border:2px solid var(--foreground);
+    border-radius:var(--radius-sm);
+    padding:2px 10px;
+    font-size:0.68rem; font-weight:800; text-transform:uppercase;
+  }
+  .content-card p{ margin-bottom:12px; font-size:0.95rem; }
+  .content-card ul{ margin:0 0 16px 0; }
+  .content-card ul li{
+    display:flex; gap:10px; margin-bottom:8px; font-size:0.93rem;
+    align-items:flex-start;
+  }
+  .content-card ul li::before{
+    content:"•"; color:var(--accent); font-weight:800; flex-shrink:0;
+  }
+  .content-card ol{ margin:0 0 16px 20px; }
+  .content-card ol li{ margin-bottom:8px; font-size:0.93rem; }
+
+  .two-col{ display:grid; grid-template-columns:1fr; gap:20px; }
+  @media(min-width:640px){ .two-col{ grid-template-columns:1fr 1fr; } }
+  .subcard{
+    background:var(--muted); border:2px solid var(--border);
+    border-radius:var(--radius-sm); padding:18px;
+  }
+  .subcard h4{
+    font-family:"Outfit",sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:10px;
+  }
+
+  .callout{
+    background:#ECFDF5; border:2px solid var(--foreground);
+    border-radius:var(--radius-md); padding:18px 20px;
+    margin:18px 0;
+    box-shadow:4px 4px 0 var(--quaternary);
+    font-size:0.92rem;
+  }
+  .callout strong{ display:block; margin-bottom:4px; }
+  .callout.warn{ background:#FFFBEB; box-shadow:4px 4px 0 var(--tertiary); }
+  .callout.tip{ background:#FDF4FF; box-shadow:4px 4px 0 var(--secondary); }
+
+  .price-table{
+    width:100%; border-collapse:collapse; margin:14px 0; font-size:0.9rem;
+  }
+  .price-table th, .price-table td{
+    border:2px solid var(--border); padding:10px 12px; text-align:left;
+  }
+  .price-table th{ background:var(--muted); font-family:"Outfit",sans-serif; }
+
+  .formula-box{
+    background:var(--foreground); color:#fff;
+    border-radius:var(--radius-md); padding:22px;
+    text-align:center; margin:18px 0;
+  }
+  .formula-box .frac{ display:inline-block; margin:0 12px; }
+  .formula-box .frac .top, .formula-box .frac .bot{ display:block; font-weight:700; }
+  .formula-box .frac .top{ border-bottom:2px solid #fff; padding-bottom:4px; margin-bottom:4px; }
+  .formula-box .eq{ font-weight:800; color:var(--tertiary); font-size:1.3rem; }
+
+  .complete-btn-wrap{ text-align:center; margin-top:28px; }
+
+  .nav-buttons{
+    display:flex; justify-content:space-between; margin-top:32px; gap:12px; flex-wrap:wrap;
+  }
+
+  footer.member-footer{
+    text-align:center; padding:32px 0; color:var(--muted-fg); font-size:0.82rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="loginScreen">
+  <div class="login-circle"></div>
+  <div class="login-circle-2"></div>
+  <div class="login-card">
+    <div class="login-logo">🍩</div>
+    <h1>Área de Membros</h1>
+    <p>Digite o e-mail usado na compra para acessar seu conteúdo.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="emailInput">Seu e-mail de compra</label>
+        <input type="text" id="emailInput" placeholder="[email protected]" autocomplete="email">
+        <div class="field-error" id="emailError">Digite um e-mail válido para continuar.</div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">
+        Acessar Conteúdo →
+      </button>
+    </form>
+    <div class="login-note">🔒 Seus dados estão seguros</div>
+  </div>
+</div>
+
+<!-- ================= MEMBER AREA ================= -->
+<div id="memberArea">
+  <header class="top">
+    <div class="top-inner container">
+      <div class="logo"><span class="logo-badge">🍩</span> Renda Extra Donuts</div>
+      <span class="logout-link" id="logoutBtn">Sair →</span>
+    </div>
+  </header>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <section class="welcome">
+      <div class="container">
+        <span class="welcome-eyebrow">✅ Acesso liberado</span>
+        <h1>Bem-vinda ao seu conteúdo!</h1>
+        <p>Aqui está tudo o que você precisa para começar a produzir e vender mini donuts. Siga os módulos na ordem ou pule direto para o que precisar.</p>
+
+        <div class="progress-wrap">
+          <span class="progress-label" id="progressLabel">0 de 9 módulos concluídos</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modules-section">
+      <div class="container">
+        <div class="modules-grid" id="modulesGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Module detail view -->
+  <div id="moduleDetail">
+    <div class="container" id="moduleDetailInner"></div>
+  </div>
+
+  <footer class="member-footer">
+    © 2026 Renda Extra com Mini Donuts. Todos os direitos reservados.
+  </footer>
+</div>
+
+<!-- ================= LOCKED CONTENT POPUP ================= -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-card">
+    <div class="popup-close" id="popupClose">✕</div>
+    <div class="popup-lock">🔒</div>
+    <h3>Conteúdo Bloqueado</h3>
+    <p>Este módulo faz parte de um combo exclusivo, vendido separadamente.</p>
+
+    <ul class="popup-includes">
+      <li>🍭 Receitas de Geladinho Gourmet</li>
+      <li>🌋 Receitas de Mini Bolos Vulcânicos</li>
+      <li>📋 Modo de preparo completo e testado</li>
+    </ul>
+
+    <div class="popup-price"><small>R$</small> 29,90</div>
+    <p class="popup-note">Pagamento único · acesso imediato após a compra</p>
+
+    <a href="https://ggcheckout.app/checkout/v2/CI7PONl0juvEGKOFlUGH" class="btn btn-primary" target="_blank" rel="noopener">
+      Desbloqueie o Módulo Agora →
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ---------------- LOGIN ---------------- */
+  function initLogin(){
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('emailInput');
+    const emailError = document.getElementById('emailError');
+    const loginScreen = document.getElementById('loginScreen');
+    const memberArea = document.getElementById('memberArea');
+
+    function tryLogin(e){
+      if(e) e.preventDefault();
+      const email = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(emailRegex.test(email)){
+        loginScreen.style.display = 'none';
+        memberArea.style.display = 'block';
+        window.scrollTo(0,0);
+      } else {
+        emailError.style.display = 'block';
+        emailInput.style.borderColor = '#DC2626';
+      }
+      return false;
+    }
+
+    // Cobre o submit do form (Enter) e também o clique direto no botão,
+    // caso o submit seja bloqueado por algum motivo (autofill, extensão, etc.)
+    loginForm.addEventListener('submit', tryLogin);
+    loginForm.querySelector('button[type="submit"]').addEventListener('click', tryLogin);
+
+    emailInput.addEventListener('input', ()=>{
+      emailError.style.display = 'none';
+      emailInput.style.borderColor = '#CBD5E1';
+    });
+    emailInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') tryLogin(e);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      memberArea.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      emailInput.value = '';
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initLogin);
+  } else {
+    initLogin();
+  }
+
+  /* ---------------- MODULE DATA ---------------- */
+  const modules = [
+    {
+      icon:'👋', color:'quaternary', title:'Introdução',
+      desc:'Comece por aqui antes de tudo.',
+      html:`
+        <p>Se você está em busca de uma forma prática e lucrativa de ganhar dinheiro, sem precisar investir alto ou ter experiência na cozinha, esse conteúdo foi feito para você. Os mini donuts são uma tendência irresistível no mercado de confeitaria, combinando sabor, praticidade e um alto potencial de vendas.</p>
+        <p>Aqui você vai aprender passo a passo como iniciar seu próprio negócio com mini donuts: desde as receitas mais deliciosas até estratégias de venda que realmente funcionam. Seja para complementar sua renda, empreender do zero ou transformar essa paixão em um negócio sólido, você vai encontrar tudo o que precisa para começar com segurança.</p>
+        <div class="callout">
+          <strong>🎯 O que te espera:</strong>
+          Prepare-se para conquistar clientes com doces irresistíveis e criar uma fonte de renda extra simples, escalável e altamente lucrativa!
+        </div>
+      `
+    },
+    {
+      icon:'🥣', color:'secondary', title:'Massa dos Mini Donuts',
+      desc:'Receita de baunilha e chocolate.',
+      html:`
+        <p>Vamos direto ao ponto para você aplicar e começar a lucrar o quanto antes.</p>
+        <div class="two-col">
+          <div class="subcard">
+            <h4>Massa de Baunilha</h4>
+            <ul>
+              <li>Farinha de trigo</li>
+              <li>Essência de baunilha</li>
+              <li>Ovos</li>
+              <li>Fermento</li>
+              <li>Açúcar</li>
+              <li>Óleo</li>
+              <li>Leite</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h4>Massa de Chocolate</h4>
+            <ul>
+              <li>Farinha de trigo</li>
+              <li>25g de chocolate 50% em pó</li>
+              <li>Essência de baunilha</li>
+              <li>Ovos</li>
+              <li>Fermento</li>
+              <li>Açúcar</li>
+              <li>Óleo</li>
+              <li>Leite</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Medidas e modo de preparo</h3>
+        <ol>
+          <li>Em uma tigela, quebre 1 ovo.</li>
+          <li>Bata o ovo até ficar uma mistura homogênea.</li>
+          <li>Adicione 100g de açúcar aos ovos.</li>
+          <li>Bata até virar uma espuminha cremosa.</li>
+          <li>Acrescente 125ml de leite.</li>
+          <li>Acrescente 1/2 colher de chá de baunilha (ou duas tampinhas dela).</li>
+          <li>Acrescente 30ml de óleo e bata tudo novamente.</li>
+          <li>Adicione 175g de farinha de trigo peneirada.</li>
+          <li>Mexa bem até misturar tudo.</li>
+          <li>Adicione 1 tampinha de fermento (ou 1/2 colher).</li>
+          <li>Mexa bem devagar até o fermento incorporar à massa.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>📦 Rendimento</strong>
+          Essa receita rende 50 mini donuts.
+        </div>
+
+        <h3>Dicas extras <span class="tag">Bônus</span></h3>
+        <ul>
+          <li>Caso queira a massa colorida, adicione um pouco de corante comestível da cor de sua preferência.</li>
+          <li>Use uma bisnaga para colocar a massa na máquina de donuts.</li>
+        </ul>
+      `
+    },
+    {
+      icon:'🍫', color:'tertiary', title:'Recheio e Cobertura',
+      desc:'Como finalizar seus donuts.',
+      html:`
+        <p>Para o recheio, vamos usar um jeito simples que funciona muito bem na hora de vender.</p>
+        <ol>
+          <li>Derreta o chocolate branco em banho-maria.</li>
+          <li>Após derreter, adicione o corante da cor de sua preferência.</li>
+          <li>Mergulhe o donut pela metade no chocolate.</li>
+          <li>Dê uma leve balançada para o chocolate não ficar escorrendo nem pingando.</li>
+        </ol>
+        <h3>Dicas extras</h3>
+        <ul>
+          <li>Use um pincel para passar manteiga ou margarina nas cavidades da máquina de mini donuts, para eles não grudarem no fundo.</li>
+        </ul>
+      `
+    },
+    {
+      icon:'🌀', color:'tertiary', title:'Extra: Donuts de Churros',
+      desc:'Uma variação irresistível.',
+      html:`
+        <h3>Massa de Churros</h3>
+        <ul>
+          <li>1 ovo</li>
+          <li>100g de açúcar</li>
+          <li>30ml de óleo</li>
+          <li>125ml de leite</li>
+          <li>175g de farinha de trigo</li>
+          <li>1 colher de chá de canela</li>
+          <li>1 colher de chá de fermento</li>
+          <li>Creme de avelã ou doce de leite para mergulhar</li>
+          <li>Açúcar e canela para polvilhar</li>
+        </ul>
+        <h3>Modo de preparo</h3>
+        <ol>
+          <li>Coloque o ovo e bata até espumar.</li>
+          <li>Acrescente o açúcar e misture novamente.</li>
+          <li>Adicione o óleo e o leite, misturando levemente para incorporar.</li>
+          <li>Acrescente a canela em pó e misture novamente.</li>
+          <li>Peneire a farinha de trigo na massa para ficar lisa e sem graminhos.</li>
+          <li>Misture até a massa ficar perfeita.</li>
+          <li>Por último, adicione o fermento e mexa devagar até incorporar tudo.</li>
+          <li>Retire o ar da massa causado pelo fermento.</li>
+        </ol>
+        <p>Coloque para assar na máquina de mini donuts. Enquanto isso, prepare o açúcar e a canela para polvilhar os donuts, igual churros.</p>
+        <div class="callout tip">
+          <strong>💡 Dica extra</strong>
+          Após esfriar, passe manteiga derretida ou margarina no donut para o açúcar e a canela grudarem melhor. Para grudar ainda melhor, passe um pincel com manteiga derretida antes de polvilhar.
+        </div>
+      `
+    },
+    {
+      icon:'❤️', color:'secondary', title:'Extra: Donuts Red Velvet',
+      desc:'Sabor sofisticado e vendável.',
+      html:`
+        <h3>Massa do Red Velvet</h3>
+        <ul>
+          <li>1 ovo</li>
+          <li>100g de açúcar</li>
+          <li>30ml de óleo</li>
+          <li>125ml de leite</li>
+          <li>175g de farinha de trigo</li>
+          <li>20g de cacau em pó</li>
+          <li>1 colher de chá de fermento</li>
+          <li>Corante vermelho</li>
+          <li>Vinagre</li>
+        </ul>
+        <h3>Modo de preparo</h3>
+        <ol>
+          <li>Coloque o ovo e bata até espumar.</li>
+          <li>Acrescente o açúcar e misture novamente.</li>
+          <li>Adicione o óleo e o leite, misturando levemente para incorporar.</li>
+          <li>Peneire a farinha de trigo para a massa ficar lisa e sem graminhos.</li>
+          <li>Peneire o cacau em pó.</li>
+          <li>Misture até a massa ficar perfeita.</li>
+          <li>Em um recipiente à parte, adicione o corante vermelho aos poucos com o vinagre até chegar ao tom Red Velvet.</li>
+          <li>Coloque o corante na massa e misture bem.</li>
+          <li>Por último, adicione o fermento e mexa devagar até incorporar tudo.</li>
+          <li>Retire o ar da massa causado pelo fermento.</li>
+        </ol>
+      `
+    },
+    {
+      icon:'🛒', color:'quaternary', title:'Investimento Inicial',
+      desc:'Equipamentos e onde comprar.',
+      html:`
+        <p>Para começar, você vai precisar de dois itens principais — e ambos custam pouco.</p>
+        <h3>Máquina de fazer mini donuts</h3>
+        <p>Com até R$ 100,00 você já encontra uma boa máquina. Veja algumas opções recomendadas:</p>
+        <div class="two-col">
+          <div class="subcard">
+            <h4>Máquina 16 cavidades</h4>
+            <p style="margin-bottom:12px; font-size:0.88rem;">Rende mais por fornada, ideal para quem já vai vender em volume.</p>
+            <a href="https://meli.la/1sgXv9Q" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%; font-size:0.85rem; padding:12px 16px;">Ver no Mercado Livre →</a>
+          </div>
+          <div class="subcard">
+            <h4>Máquina 7 cavidades</h4>
+            <p style="margin-bottom:12px; font-size:0.88rem;">Ótima para quem está começando ou vai produzir em menor escala.</p>
+            <a href="https://meli.la/2HiN1Pt" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%; font-size:0.85rem; padding:12px 16px;">Ver no Mercado Livre →</a>
+          </div>
+        </div>
+
+        <h3>Bisnaga para facilitar colocar a massa na máquina</h3>
+        <p>Com até R$ 50,00 você encontra uma boa bisnaga de plástico. Recomendada:</p>
+        <div style="text-align:center; margin:16px 0;">
+          <a href="https://meli.la/1izyhPM" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:12px 24px; font-size:0.9rem;">Ver bisnaga no Mercado Livre →</a>
+        </div>
+
+        <div class="callout">
+          <strong>💰 Investimento total estimado</strong>
+          Até R$ 150,00 para começar a produzir, considerando a máquina e a bisnaga.
+        </div>
+      `
+    },
+    {
+      icon:'🧮', color:'accent', title:'Precificação Passo a Passo',
+      desc:'Como calcular seu preço de venda.',
+      html:`
+        <p>Sempre arredonde os valores para cima, nunca para baixo. São 4 passos simples:</p>
+        <ol>
+          <li>Descobrir o valor da receita.</li>
+          <li>Descobrir o valor da unidade.</li>
+          <li>Multiplicar por 3.</li>
+        </ol>
+
+        <h3>Passo 1 — Ingredientes e valores</h3>
+        <p>O preço de cada item pode variar de cidade para cidade — coloque o preço que você paga na sua região.</p>
+        <table class="price-table">
+          <tr><th>Ingrediente</th><th>Quantidade</th><th>Preço</th></tr>
+          <tr><td>Ovos</td><td>30 un.</td><td>R$ 22,00</td></tr>
+          <tr><td>Açúcar</td><td>1kg</td><td>R$ 5,00</td></tr>
+          <tr><td>Óleo</td><td>1L</td><td>R$ 7,00</td></tr>
+          <tr><td>Leite</td><td>1L</td><td>R$ 6,50</td></tr>
+          <tr><td>Essência de baunilha</td><td>1 un.</td><td>R$ 3,00</td></tr>
+          <tr><td>Farinha de trigo</td><td>1kg</td><td>R$ 5,00</td></tr>
+          <tr><td>Fermento</td><td>1 un.</td><td>R$ 3,50</td></tr>
+        </table>
+
+        <h3>Passo 2 — Quantidade que cada compra rende em receitas</h3>
+        <ul>
+          <li>Ovos: 30 ÷ 2 = 15 receitas</li>
+          <li>Açúcar: 1000g ÷ 200g = 5 receitas</li>
+          <li>Óleo: 1000ml ÷ 60ml = 16 receitas</li>
+          <li>Leite: 1000ml ÷ 250ml = 4 receitas</li>
+          <li>Essência de baunilha: 50ml ÷ 10ml = 5 receitas</li>
+          <li>Farinha de trigo: 1000g ÷ 350g = 2 receitas</li>
+          <li>Fermento: 100g ÷ 10g = 10 receitas</li>
+        </ul>
+
+        <h3>Passo 3 — Custo de cada ingrediente por receita</h3>
+        <div class="formula-box">
+          <span class="frac"><span class="top">Preço pago</span><span class="bot">Nº de receitas</span></span>
+          <span class="eq">=</span>
+          Custo do ingrediente em 1 receita
+        </div>
+        <ul>
+          <li>Ovos: R$ 22,00 ÷ 15 = R$ 1,46</li>
+          <li>Açúcar: R$ 5,00 ÷ 5 = R$ 1,00</li>
+          <li>Óleo: R$ 7,00 ÷ 16 = R$ 0,43</li>
+          <li>Leite: R$ 6,50 ÷ 4 = R$ 1,62</li>
+          <li>Essência de baunilha: R$ 3,00 ÷ 5 = R$ 0,60</li>
+          <li>Farinha de trigo: R$ 5,00 ÷ 2 = R$ 2,50</li>
+          <li>Fermento: R$ 3,50 ÷ 10 = R$ 0,35</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Total da receita: R$ 8,00 (arredondado)</strong>
+          Adicione mais 10% em cima desse valor pela margem de erro → R$ 8,80 de custo.
+        </div>
+
+        <h3>Passo 4 — Valor de cada unidade</h3>
+        <p>Essa receita rende 45 donuts. Dividindo o custo pela quantidade:</p>
+        <p><strong>R$ 8,80 ÷ 45 = R$ 0,20</strong> custa cada donut na massa.</p>
+        <p>Multiplique por 3x para chegar no preço de venda sugerido: <strong>R$ 0,20 × 3 = R$ 0,60</strong> por unidade (só massa).</p>
+
+        <div class="callout tip">
+          <strong>🍫 Não esqueça de somar os extras</strong>
+          Para chegar no valor final de venda, some tudo o que foi usado na produção: chocolate, confeitos e embalagem. No caso do exemplo, esses extras custaram R$ 1,70 — arredondado para R$ 2,00 por conta da margem de erro. Sempre inclua no cálculo tudo o que você gastou.
+        </div>
+      `
+    },
+    {
+      icon:'📣', color:'accent', title:'Estratégias de Vendas',
+      desc:'Combos, redes sociais, anúncios e mais.',
+      html:`
+        <h3>1. Criação de combos e promoções especiais</h3>
+        <ul>
+          <li><strong>Combo "Doce Tentação":</strong> mix variado de mini donuts com sabores diferentes por um preço promocional.</li>
+          <li><strong>Combo "Momento Café":</strong> combine os mini donuts com uma bebida quente (café, chá ou chocolate quente) para uma experiência completa.</li>
+          <li><strong>Combo "Festa em Casa":</strong> descontos progressivos para compras em maior quantidade, ideais para festas, eventos ou reuniões.</li>
+          <li><strong>Promoções relâmpago:</strong> ofertas por tempo limitado (ex: "só hoje, 20% de desconto") e descontos para primeira compra ou "compre um, leve outro" em dias estratégicos.</li>
+        </ul>
+
+        <h3>2. Estratégias de mídias sociais e conteúdo</h3>
+        <ul>
+          <li>Conteúdo visual atraente: fotos e vídeos profissionais que destacam textura, recheios e originalidade dos donuts.</li>
+          <li>Stories e Reels dinâmicos: mostre o processo de produção e bastidores para criar uma narrativa envolvente.</li>
+          <li>Lives e sessões interativas: apresente novos sabores e responda dúvidas dos seguidores.</li>
+          <li>Desafios e concursos: incentive seguidores a postar fotos com uma hashtag exclusiva, com prêmios.</li>
+          <li>Parcerias com microinfluenciadores locais alinhados ao seu público, oferecendo degustação em troca de divulgação.</li>
+        </ul>
+
+        <h3>3. Publicidade paga e segmentação</h3>
+        <ul>
+          <li>Segmente por interesses de doces, confeitaria e experiências gastronômicas.</li>
+          <li>Use formatos variados: carrossel, vídeos curtos e anúncios que destaquem promoções.</li>
+          <li>Ative remarketing (Pixel do Facebook/Instagram) para quem visitou mas não comprou.</li>
+          <li>Faça testes A/B com diferentes criativos e CTAs para reduzir custo de aquisição.</li>
+        </ul>
+
+        <h3>4. Marketing digital e relacionamento com o cliente</h3>
+        <ul>
+          <li>Crie uma landing page para pedidos online com depoimentos e avaliações.</li>
+          <li>Monte uma lista de e-mails para novidades e promoções exclusivas.</li>
+          <li>Crie um programa de fidelidade com pontos ou descontos progressivos.</li>
+        </ul>
+
+        <h3>5. Experiência de marca e storytelling</h3>
+        <ul>
+          <li>Desenvolva uma identidade visual única e invista em embalagens personalizadas.</li>
+          <li>Conte a história por trás da criação dos seus donuts para criar conexão emocional com o público.</li>
+        </ul>
+
+        <h3>6. Eventos e parcerias locais</h3>
+        <ul>
+          <li>Participe de feiras gastronômicas e pop-up stores para degustação ao vivo.</li>
+          <li>Crie parcerias com cafeterias e coworkings para incluir seus combos nas ofertas deles.</li>
+          <li>Organize eventos temáticos, como uma "Noite dos Mini Donuts" ou workshop de confeitaria.</li>
+        </ul>
+      `
+    },
+    {
+      icon:'📊', color:'accent', title:'Bônus: Tabela de Precificação',
+      desc:'Planilha automática para calcular seus preços.',
+      html:`
+        <p>Esse é um bônus exclusivo: uma planilha automática de precificação que faz todos os cálculos por você. Basta preencher os dados dos ingredientes uma vez e ela calcula o preço final de venda de qualquer receita em segundos.</p>
+
+        <div class="callout tip">
+          <strong>📥 Baixe sua cópia da planilha</strong>
+          Clique no botão abaixo, depois vá em <strong>Arquivo → Fazer uma cópia</strong> para salvar sua própria versão editável no Google Drive.
+        </div>
+
+        <div style="text-align:center; margin:20px 0;">
+          <a href="https://drive.google.com/drive/folders/1_Uct7kZgRezaJ4kwNCIZvtJMo_XXZDu7?usp=drive_link" target="_blank" rel="noopener" class="btn btn-primary">
+            Baixar a Planilha →
+          </a>
+        </div>
+
+        <p>A planilha tem duas abas: <strong>1. Base — Custo dos Ingredientes</strong> e <strong>2. Calculadora de Precificação</strong>. A primeira alimenta a segunda automaticamente, então a ordem de uso importa.</p>
+
+        <h3>Passo 1 — Preencher a aba "Base — Custo dos Ingredientes"</h3>
+        <p>Essa aba é a base de tudo: os preços cadastrados aqui alimentam automaticamente os cálculos da segunda aba.</p>
+        <ol>
+          <li>Na coluna <strong>(A) Ingrediente</strong>, adicione ou atualize os ingredientes que você usa. Pode cadastrar o mesmo item de marcas diferentes, se quiser.</li>
+          <li>Na coluna <strong>(B) Quantidade em gramas da embalagem fechada</strong>, informe quantos gramas vêm na embalagem que você comprou (ex: 1kg de açúcar = 1000g). Transforme líquidos em gramas — pese tudo, inclusive líquidos.</li>
+          <li>Na coluna <strong>(C) Custo</strong>, informe quanto você pagou por essa embalagem.</li>
+          <li>Se usar algum ingrediente que não está na lista, use os campos "Outro" no final da tabela para adicionar.</li>
+          <li>Mantenha essa aba sempre atualizada — se o preço de um ingrediente mudar, corrija aqui. A calculadora se ajusta sozinha em todas as receitas que usam esse ingrediente.</li>
+        </ol>
+
+        <h3>Passo 2 — Preencher a aba "Calculadora de Precificação"</h3>
+        <p>Nessa aba você só edita as células em azul; todo o resto é calculado automaticamente.</p>
+        <ol>
+          <li>No topo, escreva o nome da receita e a data em que está precificando.</li>
+          <li>Na coluna <strong>(A) Ingredientes</strong>, clique na seta e selecione, na lista suspensa, cada ingrediente usado na receita. Se sobrar linha sem ingrediente, selecione a opção "---".</li>
+          <li>As colunas <strong>(B)</strong> e <strong>(C)</strong> são preenchidas automaticamente, puxando da aba Base.</li>
+          <li>Na coluna <strong>(D) Gramas Utilizadas</strong>, informe quantos gramas de cada ingrediente você realmente usou. Se o ingrediente for "---", coloque 0.</li>
+          <li>A coluna <strong>(E) Quanto Custou</strong> calcula sozinha o custo proporcional de cada ingrediente na receita.</li>
+          <li>No bloco "Contas Finais", a planilha soma o total de custo dos ingredientes, adiciona 25% de custos incalculáveis (gás, luz, água, desperdício) e multiplica por 3 para cobrir seu lucro e mão de obra.</li>
+          <li>No campo <strong>(F) Rendimento</strong>, informe quantas unidades a receita rendeu (ex: 45 mini donuts).</li>
+          <li>No campo <strong>(G) Preço por Embalagem Individual</strong>, informe quanto custa a embalagem de cada unidade.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>💰 Resultado final</strong>
+          A planilha entrega o preço final de venda por unidade — esse é o valor mínimo recomendado; qualquer coisa acima disso é lucro extra. Se for vender por aplicativo, acrescente a taxa da plataforma sobre esse valor.
+        </div>
+
+        <h3>Passo 3 — Salvar cada receita</h3>
+        <p>Depois de calcular uma receita, faça uma cópia da planilha preenchida (Arquivo → Fazer uma cópia) e nomeie com o nome da receita. Assim você tem uma planilha salva para cada produto e só precisa ajustar se algum preço de ingrediente mudar — sem refazer a conta do zero.</p>
+      `
+    },
+    {
+      icon:'🔒', color:'secondary', title:'Combo Geladinhos + Mini Bolos Vulcânicos',
+      desc:'Conteúdo exclusivo — disponível como upgrade.',
+      locked:true,
+      html:``
+    },
+    {
+      icon:'🎉', color:'quaternary', title:'Conclusão',
+      desc:'Seus próximos passos.',
+      html:`
+        <p>Agora você tem em mãos todas as informações e receitas para começar seu próprio negócio de mini donuts. Está na hora de dar o primeiro passo! O sucesso começa com a ação, e cada donut que você fizer será um passo a mais na construção da sua renda extra ou até do seu próprio empreendimento.</p>
+        <p>Lembre-se: a qualidade dos seus produtos e o carinho com que os prepara são os diferenciais que vão conquistar seus clientes. Teste as receitas, explore novos sabores e fique atenta ao que o seu público gosta. Com dedicação e estratégia, você pode transformar esses pequenos doces em um grande sucesso.</p>
+        <div class="callout">
+          <strong>🍩 Bom trabalho e boas vendas!</strong>
+          Coloque a mão na massa e faça acontecer.
+        </div>
+      `
+    }
+  ];
+
+  /* ---------------- RENDER DASHBOARD ---------------- */
+  const grid = document.getElementById('modulesGrid');
+  const STORAGE_KEY = 'mdonuts_progress';
+  function getProgress(){
+    try{ return JSON.parse(localStorage_fallback_get()) || {}; }catch(e){ return {}; }
+  }
+  // In-memory fallback (artifacts/sandboxed environments may not persist localStorage reliably across reload,
+  // but we still try localStorage first for a normal hosted page).
+  let memoryProgress = {};
+  function localStorage_fallback_get(){
+    try{
+      const v = window.localStorage.getItem(STORAGE_KEY);
+      if(v) return v;
+    }catch(e){}
+    return JSON.stringify(memoryProgress);
+  }
+  function saveProgress(progress){
+    memoryProgress = progress;
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+  }
+
+  function renderDashboard(){
+    const progress = getProgress();
+    grid.innerHTML = '';
+    modules.forEach((m, i)=>{
+      const done = !!progress[i];
+      const locked = !!m.locked;
+      const card = document.createElement('div');
+      card.className = 'module-card' + (done ? ' done' : '') + (locked ? ' locked' : '');
+      card.innerHTML = `
+        <div class="module-top">
+          <div class="module-icon" style="background:var(--${m.color});">${m.icon}</div>
+          <div>
+            <div class="module-num">Módulo ${i+1}</div>
+            <h3>${m.title}</h3>
+            <div class="desc">${m.desc}</div>
+          </div>
+          <div class="module-check">${locked ? '🔒' : (done ? '✓' : '')}</div>
+        </div>
+      `;
+      card.addEventListener('click', ()=>{
+        if(locked){ openPopup(); } else { openModule(i); }
+      });
+      grid.appendChild(card);
+    });
+    updateProgressBar();
+  }
+
+  function updateProgressBar(){
+    const progress = getProgress();
+    const unlockedModules = modules.filter(m => !m.locked);
+    const doneCount = unlockedModules.reduce((acc, m, idx) => {
+      const realIndex = modules.indexOf(m);
+      return acc + (progress[realIndex] ? 1 : 0);
+    }, 0);
+    document.getElementById('progressLabel').textContent = `${doneCount} de ${unlockedModules.length} módulos concluídos`;
+    document.getElementById('progressFill').style.width = (doneCount / unlockedModules.length * 100) + '%';
+  }
+
+  function openPopup(){
+    document.getElementById('popupOverlay').classList.add('open');
+  }
+  function closePopup(){
+    document.getElementById('popupOverlay').classList.remove('open');
+  }
+  document.getElementById('popupClose').addEventListener('click', closePopup);
+  document.getElementById('popupOverlay').addEventListener('click', (e)=>{
+    if(e.target.id === 'popupOverlay') closePopup();
+  });
+
+  /* ---------------- MODULE DETAIL ---------------- */
+  const dashboard = document.getElementById('dashboard');
+  const moduleDetail = document.getElementById('moduleDetail');
+  const moduleDetailInner = document.getElementById('moduleDetailInner');
+
+  function openModule(i){
+    const m = modules[i];
+    const progress = getProgress();
+    const done = !!progress[i];
+
+    moduleDetailInner.innerHTML = `
+      <div class="back-link" id="backBtn">← Voltar para os módulos</div>
+      <div class="detail-header">
+        <div class="detail-icon" style="background:var(--${m.color});">${m.icon}</div>
+        <div>
+          <div class="module-num">Módulo ${i+1} de ${modules.length}</div>
+          <h2>${m.title}</h2>
+        </div>
+      </div>
+
+      <div class="content-card">${m.html}</div>
+
+      <div class="complete-btn-wrap">
+        <button class="btn btn-primary" id="completeBtn">
+          ${done ? '✓ Módulo concluído' : 'Marcar como concluído'}
+        </button>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" id="prevBtn" ${i===0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>← Módulo anterior</button>
+        <button class="btn btn-secondary" id="nextBtn" ${i===modules.length-1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>Próximo módulo →</button>
+      </div>
+    `;
+
+    dashboard.style.display = 'none';
+    moduleDetail.style.display = 'block';
+    window.scrollTo(0,0);
+
+    document.getElementById('backBtn').addEventListener('click', closeModule);
+    document.getElementById('completeBtn').addEventListener('click', ()=>{
+      const p = getProgress();
+      p[i] = true;
+      saveProgress(p);
+      openModule(i);
+    });
+    if(i>0) document.getElementById('prevBtn').addEventListener('click', ()=> openModule(i-1));
+    if(i<modules.length-1) document.getElementById('nextBtn').addEventListener('click', ()=> openModule(i+1));
+  }
+
+  function closeModule(){
+    moduleDetail.style.display = 'none';
+    dashboard.style.display = 'block';
+    renderDashboard();
+    window.scrollTo(0,0);
+  }
+
+  renderDashboard();
+</script>
+
+</body>
+</html>
